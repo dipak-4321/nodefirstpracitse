@@ -14,14 +14,25 @@ MongoClient.connect("mongodb://localhost:27017")
     console.log(err.message)
     process.exit(0)
 })
+const setMessage = (msg) => {
+    return (JSON.stringify({message : msg}))
+}
 
 const server = http.createServer(async( req , res)=>{
     const method = req.method
     const url = req.url
+    const type = {"Content-Type" : "application/json"}
+
 
     if(!(url === '/user')){
-        res.writeHead(404,{"Content-Type" : "application/json"})
-        res.end(JSON.stringify({"message" : "failed"}))
+        res.writeHead(404,type)
+        res.end(setMessage("Endpoint not found"))
+        return
+    }
+
+    if(!db){
+        res.writeHead(500,type)
+        res.end(setMessage("DataBase initilization failed"))
         return
     }
     
@@ -31,14 +42,14 @@ const server = http.createServer(async( req , res)=>{
             const Student = db.collection('students')
             const data = await Student.find().toArray()
             console.log(data)
-            res.writeHead(200,{"Content-Type" : "application/json"})
+            res.writeHead(200,type)
             res.end(JSON.stringify(data))
             return
         }
 
         catch(err){
-            res.writeHead(500,{'Content-Type' : 'application/json'})
-            res.end(JSON.stringify({message : err.message  }))
+            res.writeHead(500,type)
+            res.end(setMessage(err.message))
             return
         }
     }
@@ -56,21 +67,20 @@ const server = http.createServer(async( req , res)=>{
           const data = await Student.insertOne(payload)
           console.log(data) 
 
-          res.writeHead(200,{'Content-Type' : 'application/json'})
+          res.writeHead(200,type)
           res.end(JSON.stringify(payload))
           return
         }
         
         catch(err){
-            res.writeHead(500,{"Content-Type" : "application/json"})
-            res.end(JSON.stringify({message : err.message}))
+            res.writeHead(500,type)
+            res.end(setMessage(err.message))
             return
-        }
-        
+        }  
     }
 
-    res.writeHead(200,{"Content-Type" : "application/json"})
-    res.end(JSON.stringify({"message" : "sucess"}))
+    res.writeHead(404,type)
+    res.end(setMessage("Method not allowed"))
 
 })
 
