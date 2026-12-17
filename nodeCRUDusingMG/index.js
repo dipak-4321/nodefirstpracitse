@@ -27,7 +27,6 @@ const server = http.createServer(async( req , res)=>{
     
     if(method === 'GET')
     {
-
         try{
             const products = db.collection('products')
             const data = await products.find().toArray()
@@ -38,8 +37,8 @@ const server = http.createServer(async( req , res)=>{
         }
 
         catch(err){
-            req.writeHead(500,{'Content-Type' : 'application/json'})
-            res.end({message : err.message  })
+            res.writeHead(500,{'Content-Type' : 'application/json'})
+            res.end(JSON.stringify({message : err.message  }))
         }
     }
 
