@@ -28,8 +28,8 @@ const server = http.createServer(async( req , res)=>{
     if(method === 'GET')
     {
         try{
-            const products = db.collection('products')
-            const data = await products.find().toArray()
+            const Student = db.collection('students')
+            const data = await Student.find().toArray()
             console.log(data)
             res.writeHead(200,{"Content-Type" : "application/json"})
             res.end(JSON.stringify(data))
@@ -39,7 +39,34 @@ const server = http.createServer(async( req , res)=>{
         catch(err){
             res.writeHead(500,{'Content-Type' : 'application/json'})
             res.end(JSON.stringify({message : err.message  }))
+            return
         }
+    }
+
+    if(method === 'POST')
+    {
+        try{
+          const payload = {
+            name : "don",
+            city : 'kathmandu',
+            age : 69,
+            passion : "dakaiti"
+          }
+          const Student = db.collection("students")
+          const data = await Student.insertOne(payload)
+          console.log(data) 
+
+          res.writeHead(200,{'Content-Type' : 'application/json'})
+          res.end(JSON.stringify(payload))
+          return
+        }
+        
+        catch(err){
+            res.writeHead(500,{"Content-Type" : "application/json"})
+            res.end(JSON.stringify({message : err.message}))
+            return
+        }
+        
     }
 
     res.writeHead(200,{"Content-Type" : "application/json"})
