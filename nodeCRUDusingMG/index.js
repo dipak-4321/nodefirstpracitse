@@ -1,7 +1,7 @@
 const http = require("http")
 const {MongoClient} = require("mongodb")
 const { type, setMessage } = require("./modules/common")
-const { createUser, readUser } = require("./modules/user")
+const { createUser, readUser, deleteUser } = require("./modules/user")
 let db = null //it's value will change
 
 
@@ -41,6 +41,8 @@ const server = http.createServer(async( req , res)=>{
     if(method === 'GET') readUser(req,res,Student)
 
     if(method === 'POST') createUser(req,res,Student)
+
+    if(method === 'PUT') deleteUser(req,res,Student)
   
 })
 
