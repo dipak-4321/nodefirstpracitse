@@ -14,7 +14,7 @@ const readUser = async (req,res,Student) =>{
         return
     }
 }
-const createUser = async () => {
+const createUser = async (req,res,Student) => {
     try{
             const payload = {
             name : 'dipika',
@@ -24,13 +24,14 @@ const createUser = async () => {
         }
         const data = await Student.insertOne(payload)
         console.log(data)
-        
-        res.end("sucess")
+        res.writeHead(200,type)
+        res.end(JSON.stringify(payload))
         return
     }
     catch(err){
         res.writeHead(500, type)
-        res.end(setMessage(err.message))    
+        res.end(setMessage(err.message)) 
+        return   
     }
 }
 const deleteUser = () => {
