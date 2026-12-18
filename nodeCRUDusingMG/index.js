@@ -1,7 +1,7 @@
 const http = require("http")
 const {MongoClient} = require("mongodb")
 const { type, setMessage } = require("./modules/common")
-const { createUser } = require("./modules/user")
+const { createUser, readUser } = require("./modules/user")
 let db = null //it's value will change
 
 
@@ -38,7 +38,7 @@ const server = http.createServer(async( req , res)=>{
 
     let Student = db.collection("students")
     
-    if(method === 'GET') createUser(req,res,Student)
+    if(method === 'GET') readUser(req,res,Student)
 
     if(method === 'POST')
     {
@@ -57,17 +57,12 @@ const server = http.createServer(async( req , res)=>{
           res.end(JSON.stringify(payload))
           return
         }
-        
         catch(err){
             res.writeHead(500,type)
             res.end(setMessage(err.message))
             return
         }  
     }
-
-    res.writeHead(404,type)
-    res.end(setMessage("Method not allowed"))
-
 })
 
 server.listen(8080,console.log('server is running'))
