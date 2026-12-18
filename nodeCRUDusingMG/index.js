@@ -1,6 +1,9 @@
 const http = require("http")
 const {MongoClient} = require("mongodb")
+const { type, setMessage } = require("./modules/common")
+const { createUser } = require("./modules/user")
 let db = null //it's value will change
+
 
 MongoClient.connect("mongodb://localhost:27017")
 
@@ -14,14 +17,11 @@ MongoClient.connect("mongodb://localhost:27017")
     console.log(err.message)
     process.exit(0)
 })
-const setMessage = (msg) => {
-    return (JSON.stringify({message : msg}))
-}
 
 const server = http.createServer(async( req , res)=>{
     const method = req.method
     const url = req.url
-    const type = {"Content-Type" : "application/json"}
+
 
 
     if(!(url === '/user')){
@@ -35,24 +35,10 @@ const server = http.createServer(async( req , res)=>{
         res.end(setMessage("DataBase initilization failed"))
         return
     }
-    
-    if(method === 'GET')
-    {
-        try{
-            const Student = db.collection('students')
-            const data = await Student.find().toArray()
-            console.log(data)
-            res.writeHead(200,type)
-            res.end(JSON.stringify(data))
-            return
-        }
 
-        catch(err){
-            res.writeHead(500,type)
-            res.end(setMessage(err.message))
-            return
-        }
-    }
+    let Student = db.collection("students")
+    
+    if(method === 'GET') createUser(req,res,Student)
 
     if(method === 'POST')
     {
