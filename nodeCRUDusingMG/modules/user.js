@@ -16,7 +16,17 @@ const readUser = async (req,res,Student) =>{
 }
 const createUser = async () => {
     try{
-
+            const payload = {
+            name : 'dipika',
+            gpa : 'A',
+            age : 25,
+            city : 'ktm'
+        }
+        const data = await Student.insertOne(payload)
+        console.log(data)
+        
+        res.end("sucess")
+        return
     }
     catch(err){
         res.writeHead(500, type)

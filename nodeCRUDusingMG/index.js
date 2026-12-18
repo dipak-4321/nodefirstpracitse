@@ -40,29 +40,8 @@ const server = http.createServer(async( req , res)=>{
     
     if(method === 'GET') readUser(req,res,Student)
 
-    if(method === 'POST')
-    {
-        try{
-          const payload = {
-            name : "don",
-            city : 'kathmandu',
-            age : 69,
-            passion : "dakaiti"
-          }
-          const Student = db.collection("students")
-          const data = await Student.insertOne(payload)
-          console.log(data) 
-
-          res.writeHead(200,type)
-          res.end(JSON.stringify(payload))
-          return
-        }
-        catch(err){
-            res.writeHead(500,type)
-            res.end(setMessage(err.message))
-            return
-        }  
-    }
+    if(method === 'POST') createUser(req,res,Student)
+  
 })
 
 server.listen(8080,console.log('server is running'))
