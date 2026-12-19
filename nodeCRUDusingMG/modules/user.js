@@ -17,6 +17,7 @@ const readUser = async (req,res,Student) =>{
         return
     }
 }
+
 const createUser = (req,res,Student) => {
     try{
         let payload = ''
@@ -38,16 +39,27 @@ const createUser = (req,res,Student) => {
         return   
     }
 }
-const deleteUser = async (req,res,Student) => {
+
+const deleteUser = (req,res,Student) => {
     try{
-        await Student.deleteOne({_id :new ObjectId('6b2564709762b2ea7aa573fa')})
+        let payload = ''
+        req.on('data',(chunks)=>{
+            payload = payload + chunks.toString()
+        })
+        req.on('end',async ()=>{
+        const data = queryString.parse(payload)
+        await Student.deleteOne({_id : new ObjectId(data.deleteid)})
+        res.writeHead(200,type)
         res.end(setMessage("Deleted Sucessfully"))
+        return
+        })
     }
     catch(err){
          res.writeHead(500, type)
         res.end(setMessage(err.message))   
     }    
 }
+
 const updateUser = (req,res,Student) => {
     try{
         let payload = ''
@@ -56,7 +68,7 @@ const updateUser = (req,res,Student) => {
         })
         req.on('end',async ()=>{
         const data = await queryString.parse(payload)
-        Student.updateOne({name : "don"},{$set :{name: data.name}})
+        Student.updateOne({name : "don"},{$set :{name : data.name}})
         res.writeHead(200,type)
         res.end("Update sucess")
         })

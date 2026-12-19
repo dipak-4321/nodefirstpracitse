@@ -4,13 +4,11 @@ const { type, setMessage } = require("./modules/common")
 const { createUser, readUser, deleteUser, updateUser } = require("./modules/user")
 let db = null //it's value will change
 
-
 MongoClient.connect("mongodb://localhost:27017")
 
 .then((client)=>{
     console.log("Database has been connected")
     db = client.db('kist')
-
 })
 
 .catch((err)=>{
@@ -25,6 +23,12 @@ const server = http.createServer(async( req , res)=>{
     if(!(url === '/user')){
         res.writeHead(404,type)
         res.end(setMessage("Endpoint not found"))
+        return
+    }
+
+    if(!(method === "GET" || method === "POST" || method === "PUT" || method === "DELETE") ){
+        res.writeHead(500,type)
+        res.end(setMessage("Methods not allowed"))
         return
     }
 
