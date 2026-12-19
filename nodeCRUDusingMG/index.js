@@ -1,7 +1,7 @@
 const http = require("http")
 const {MongoClient} = require("mongodb")
 const { type, setMessage } = require("./modules/common")
-const { createUser, readUser, deleteUser } = require("./modules/user")
+const { createUser, readUser, deleteUser, updateUser } = require("./modules/user")
 let db = null //it's value will change
 
 
@@ -22,8 +22,6 @@ const server = http.createServer(async( req , res)=>{
     const method = req.method
     const url = req.url
 
-
-
     if(!(url === '/user')){
         res.writeHead(404,type)
         res.end(setMessage("Endpoint not found"))
@@ -42,7 +40,9 @@ const server = http.createServer(async( req , res)=>{
 
     if(method === 'POST') createUser(req,res,Student)
 
-    if(method === 'PUT') deleteUser(req,res,Student)
+    if(method === 'DELETE') deleteUser(req,res,Student)
+
+    if(method === 'PUT') updateUser(req, res , Student)
   
 })
 
