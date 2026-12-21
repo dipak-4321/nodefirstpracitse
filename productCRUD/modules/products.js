@@ -28,7 +28,17 @@ const fetchProduct =async (req,res,Product)=>{
 }
 
 const deleteProduct = async (req,res,Product)=>{
-
+    try {
+         const {query} = url.parse(req.url,true)
+         console.log(query.id)
+         await Product.deleteOne({_id : new ObjectId(query.id)})
+         res.writeHead(200,type)
+         res.end(JSON.stringify({'message': 'Deleted sucessfully'}))
+    } catch (err) {
+        res.writeHead(500,type)
+        res.end(JSON.stringify({'message':err.message})) 
+        return      
+    }
 }
 
 const updateProduct = (req,res,Product)=>{
