@@ -1,8 +1,20 @@
-
+const {MongoClient} = require('mongodb')
 const http = require('http')
 const { type } = require('./modules/common')
 const { fetchProduct, createProduct, updateProduct, deleteProduct } = require('./modules/products')
+let db = null
 
+MongoClient.connect("mongodb://localhost:27017")
+
+.then((client)=>{
+    console.log("connected")
+    db = client.db('kist')
+})
+
+.catch((err)=>{
+    console.log(err.message)
+    process.exit(0)
+})
 
 const server = http.createServer((req,res)=>{
     const url =req.url
@@ -17,7 +29,12 @@ const server = http.createServer((req,res)=>{
         res.end(JSON.stringify({'message' : 'Method not allowed'}))
         return
     }
-
+    if(!db){
+        res.writeHead(500,type)
+        res.end(JSON.stringify({'message': 'Database initilization failed'}))
+        return
+    }
+    let Product = db.collection('products')
 
     if(method === 'GET') fetchProduct(req,res,Product)
     
