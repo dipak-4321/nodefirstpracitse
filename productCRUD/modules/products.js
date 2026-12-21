@@ -4,7 +4,23 @@ const queryString = require('querystring')
 const url = require('url')
 
 const createProduct = (req,res,Product)=>{
-
+    try {
+        let payload = ''
+        req.on('data',(chunks)=>{
+            payload = payload + chunks.toString()
+        })
+        req.on('end',async ()=>{
+            const data = queryString.parse(payload)
+             await Product.insertOne(data)
+             res.writeHead(200,type)
+             res.end(JSON.stringify(data))
+             return
+        })
+    } catch (err) {
+        res.writeHead(500,type)
+        res.end(JSON.stringify({'message':err.message}))
+        return
+    }
 }
 
 const fetchProduct =async (req,res,Product)=>{
