@@ -24,7 +24,16 @@ const createProduct = (req,res,Product)=>{
 }
 
 const fetchProduct =async (req,res,Product)=>{
-
+    try {
+        const data = await Product.find().toArray()
+        res.writeHead(200,type)
+        res.end(JSON.stringify(data))
+        return
+    } catch (err) {
+        res.writeHead(500,type)
+        res.end(JSON.stringify({'message':err.message})) 
+        return   
+    }
 }
 
 const deleteProduct = async (req,res,Product)=>{
