@@ -1,7 +1,7 @@
 
 const http = require('http')
 const { type } = require('./modules/common')
-
+const { fetchProduct, createProduct, updateProduct, deleteProduct } = require('./modules/products')
 
 
 const server = http.createServer((req,res)=>{
@@ -18,6 +18,15 @@ const server = http.createServer((req,res)=>{
         return
     }
 
+
+    if(method === 'GET') fetchProduct(req,res,Product)
+    
+    if(method === 'POST') createProduct(req,res,Product)
+    
+    if(method === 'PUT') updateProduct(req,res,Product)
+    
+    if(method === 'DELETE') deleteProduct(req,res,Product)
+    
 })
 
 server.listen(8080,()=>{
