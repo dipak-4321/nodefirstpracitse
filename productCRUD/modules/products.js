@@ -32,7 +32,22 @@ const deleteProduct = async (req,res,Product)=>{
 }
 
 const updateProduct = (req,res,Product)=>{
-
+    try {
+        let payload = ''
+        req.on('data',(chunks)=>{
+            payload = payload + chunks.toString()
+        })
+        req.on('end',async ()=>{
+            const {name,newname} = queryString.parse(payload)
+            const data = await Product.updateOne({name : name},{$set : {name : newname}})
+            console.log(data)
+            res.end("sucess")
+        })
+    } catch (err) {
+        res.writeHead(500,type)
+        res.end(JSON.stringify({'message':err.message})) 
+        return       
+    }
 }
 
 module.exports = {
