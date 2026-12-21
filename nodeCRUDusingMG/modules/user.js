@@ -1,11 +1,11 @@
 const { type, setMessage } = require("./common")
 const queryString = require("querystring")
-const {ObjectId} = require('mongodb')
+const {ObjectId} = require('mongodb')//to use id in delete
 const url = require('url')
 
 const readUser = async (req,res,Student) =>{
     try{
-        const data = await Student.find().sort({createdAt : -1}).toArray()
+        const data = await Student.find().sort({createdAt : -1}).toArray()//newest data show on the top
         console.log(data)
         res.writeHead(200,type)
         res.end(JSON.stringify(data))
