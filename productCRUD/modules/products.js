@@ -43,6 +43,7 @@ const deleteProduct = async (req,res,Product)=>{
          await Product.deleteOne({_id : new ObjectId(query.id)})
          res.writeHead(200,type)
          res.end(JSON.stringify({'message': 'Deleted sucessfully'}))
+         return
     } catch (err) {
         res.writeHead(500,type)
         res.end(JSON.stringify({'message':err.message})) 
