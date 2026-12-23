@@ -1,3 +1,15 @@
+const mongoose = require('mongoose')
+mongoose.connect('mongodb://localhost:27017/newdb')
+
+.then(()=>{
+    console.log('Database Connected')
+})
+
+.catch((err)=>{
+    console.log(err.message)
+    process.exit(0)
+})
+
 const express = require('express')
 const { fetchProduct, createProduct, updateProduct, deleteProduct } = require('./module/product.module')
 const app = express()
