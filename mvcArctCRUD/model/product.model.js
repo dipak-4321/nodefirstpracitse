@@ -3,8 +3,9 @@ const productSchema = new Schema({
     title : String,
     price : Number,
     discount : Number,
-    catergory : String
-})
+    category : String,
+    quantity : Number
+},{timestamps : true})
 
 const ProductModel = model("Product",productSchema)
 module.exports = ProductModel
